@@ -1370,3 +1370,16 @@ Build reminders from the exact set of requests included in the message. Update t
 A planned default and a completed default are different states. Close a request only when evidence tied to that request records the completed action. A due date, silence, or another request's outcome is insufficient. If a human-only action remains after a tracking issue closes, retain that action until its own completion condition is met.
 
 [Documentation evaluation and limits](../reports/evals/2026-11-19-decision-requests.md).
+
+
+## Recover work outside a scheduler's lookback window
+
+Restoring a scheduled collector does not recover everything missed during an outage. Once older inputs leave its normal lookback window, healthy runs can continue to ignore them.
+
+Compare the last confirmed successful capture with the earliest input the restored schedule can reach. Inventory the missing interval and run an explicitly bounded catch-up through the normal writer and duplicate-prevention process. Record captured, held-for-review, already-processed, and failed inputs separately. A successful process exit does not prove that all eligible inputs were processed.
+
+Treat malformed output as a failed attempt, not as an empty successful capture. Leave that input eligible for retry. A valid empty result must satisfy the same response contract as a nonempty result before the collector marks its source processed.
+
+Verify the ordinary schedule and the catch-up separately. A manual run can prove capture works without proving the scheduler has the required environment. A scheduled run with no pending inputs proves startup, not extraction. Check both the resulting records and their write history before claiming recovery.
+
+[Documentation evaluation and limits](../reports/evals/2026-11-25-capture-recovery.md).

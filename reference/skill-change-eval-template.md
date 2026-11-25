@@ -154,3 +154,12 @@ This section shows the template applied to a model-council orchestration upgrade
 - Run by: agent name + model (e.g., Opus 4.7 main session, retroactive)
 - Date: YYYY-MM-DD
 - Linked from: <TICKET-ID>, REG-034, change-upgrade report.
+
+
+## Scheduled collection recovery evidence
+
+For a repaired collector, identify the last successful capture, the normal lookback window, and eligible inputs outside that window. Record the bounded catch-up range and separate captured, held, already-processed, and failed inputs. Verify saved records and write history, not only process success.
+
+Exercise malformed output, a valid empty result, a scheduled run with pending inputs, and a catch-up run. Confirm malformed output leaves its source eligible for retry. A scheduled startup with no pending work cannot establish extraction behavior. Distinguish manual recovery evidence from normal-schedule evidence.
+
+[Documentation evaluation and limits](../reports/evals/2026-11-25-capture-recovery.md).

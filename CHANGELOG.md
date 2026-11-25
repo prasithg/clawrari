@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-25
+
+- Added [scheduled capture recovery guidance](docs/self-improvement.md#recover-work-outside-a-schedulers-lookback-window) for missed inputs beyond the normal scan window.
+- Refreshed one mapped [evaluation template](reference/skill-change-eval-template.md#scheduled-collection-recovery-evidence) with recovery and retry cases.
+- The [documentation evaluation](reports/evals/2026-11-25-capture-recovery.md) records manual cases and limits. No executable changes are included.
+
 ## 2026-11-21
 
 - Strengthened [lookup identity checks](docs/self-improvement.md#17-verify-the-identity-returned-by-a-lookup) to require independent ownership evidence and caller coverage.
