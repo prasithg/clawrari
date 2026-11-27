@@ -163,3 +163,12 @@ For a repaired collector, identify the last successful capture, the normal lookb
 Exercise malformed output, a valid empty result, a scheduled run with pending inputs, and a catch-up run. Confirm malformed output leaves its source eligible for retry. A scheduled startup with no pending work cannot establish extraction behavior. Distinguish manual recovery evidence from normal-schedule evidence.
 
 [Documentation evaluation and limits](../reports/evals/2026-11-25-capture-recovery.md).
+
+
+## Subject Identity and Source Eligibility
+
+When a result depends on identifying a person, account, device, or other subject, test an unresolved match as well as a confirmed match. Keep dependent dates, totals, and events conditional until the match is confirmed. Accurate measurements attached to the wrong subject are incorrect results.
+
+For retrieval policy checks, read the active source classification and permitted result count before defining a failure. A derived source is not necessarily an excluded source. Test permitted inclusion, excess inclusion, and excluded inclusion separately. Record the policy version; do not change the policy merely to satisfy an incorrect expectation.
+
+Evaluation artifact: `reports/evals/2026-11-27-identity-and-eligibility.md`.
