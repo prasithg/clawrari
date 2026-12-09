@@ -60,6 +60,14 @@ Keep targeted regression checks separate from the original repair's acceptance. 
 
 [Documentation evaluation and limits](../reports/evals/2026-10-29-search-reporting-and-publication.md#evaluation-template-cases).
 
+### Search ranking with variable query rewrites
+
+If search can rewrite the same question differently, test several fresh rewrites on the same index. Record the expected source's rank or absence for each attempt. A repeated result from a cache does not test variation in the rewrite step.
+
+If a ranking rule favors an exact match, include a near-match that should receive no special treatment and a source that the access policy excludes. Report results from the fixed index separately from any tests on the running service.
+
+[Search ranking evaluation and limits](../reports/evals/2026-12-09-search-ranking-stability.md).
+
 ## Grader / Eval-Fault Check (MANDATORY before verdict)
 
 Before blaming the agent for any failed task, ask: **is the eval itself wrong?** Tag each failure fault-side. If `fault:grader` (broken success criterion, spec-gaming the check, flaky/wrong fixture, `fault:environment`) the repair is to **fix the eval, not the agent** — record that and do not tune the agent to a broken grader. Green ≠ correct; a passing broken grader is still a grader fault. Only failures with `fault:model` / `fault:harness` / `fault:memory` / `fault:tool` justify an agent-side change.
