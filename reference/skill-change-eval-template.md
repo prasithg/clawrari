@@ -180,3 +180,21 @@ When a result depends on identifying a person, account, device, or other subject
 For retrieval policy checks, read the active source classification and permitted result count before defining a failure. A derived source is not necessarily an excluded source. Test permitted inclusion, excess inclusion, and excluded inclusion separately. Record the policy version; do not change the policy merely to satisfy an incorrect expectation.
 
 Evaluation artifact: `reports/evals/2026-11-27-identity-and-eligibility.md`.
+
+Can the check catch a false success?
+---------------------------------------
+
+For each changed behavior, give the checker a plausible wrong result. Record what it accepted before the change and what it rejects now. Pair each rejection with a valid case so a checker that rejects everything cannot pass.
+
+Worked evaluation: reviewing the test plan
+
+A checklist that asks only “did the job finish?” accepts every failure below. Use these pairs to decide what evidence to collect.
+
+| Task | False success | Evidence to require |
+| --- | --- | --- |
+| Process a comment | The assistant reads its own update as a human instruction. | Replay the same words from both authors. Only the authorized human message should trigger work. Repeat after stripping the automation label. Check the saved message ID against the sender’s records. |
+| Look up a ticket | The search returns the right number from another project. | Give two projects ticket 42. Accept the full requested key. Return no match if only the other project’s ticket exists. |
+| Parse a report | A diagnostic line breaks the parser and the summary says “zero results.” | Send diagnostics to standard error and parse standard output alone. A valid empty list counts as zero. Malformed output counts as a failed run. |
+| Replace a default | The new setting works until a scheduled repair restores the old one. | Read the effective value before and after a simulated repair cycle. Check that the repair still corrects an unrelated fault. |
+
+Review result: In a paper review, all four failures could satisfy a completion check. Each row now names an observation that distinguishes failure from success. Keep these examples for test design. They provide no evidence that a particular implementation passed.
